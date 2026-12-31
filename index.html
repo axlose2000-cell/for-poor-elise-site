@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>베토멍 엘리냥 (For Poor Elise) - 초견 연습 &amp; 피아노 학습 앱</title>
+  <meta name="description" content="귀여운 강아지·고양이 마스코트와 함께하는 피아노 초견 연습 앱, 베토멍 엘리냥(For Poor Elise). 61/88건반, Synthesia 떨어지는 노트 뷰, MIDI·마이크 화음 인식, 클래식 명곡 BGM까지.">
+  <meta property="og:title" content="베토멍 엘리냥 (For Poor Elise) - 피아노 초견 연습">
+  <meta property="og:description" content="즐겁게 익히는 악보 읽기, 실시간 MIDI·마이크 피치 인식, 자유모드 녹음까지. 지금 Google Play에서 만나보세요.">
+  <meta property="og:image" content="./assets/hero.png">
+  <meta property="og:url" content="https://play.google.com/store/apps/details?id=com.milemilesmile.myapplication">
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-dark: #0f111a;
+      --bg-card: #171a28;
+      --bg-card-hover: #1f2438;
+      --primary: #ffd54f;
+      --primary-deep: #f59e0b;
+      --accent: #38bdf8;
+      --text-main: #f8f6f0;
+      --text-muted: #a3a9bd;
+      --border-color: rgba(255, 213, 79, 0.2);
+      --font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(15, 17, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 700; }
+    .logo img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255, 213, 79, 0.2); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 0.95rem; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-download-sm {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      color: #14120c; font-weight: 700; font-size: 0.9rem; border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(255, 213, 79, 0.28);
+      transition: transform 0.2s;
+    }
+    .btn-download-sm:hover { transform: translateY(-2px); }
+    .hero { padding: 150px 0 90px; position: relative; overflow: hidden; }
+    .hero-glow {
+      position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
+      width: 680px; height: 680px;
+      background: radial-gradient(circle, rgba(255, 213, 79, 0.14) 0%, rgba(15, 17, 26, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; background: rgba(255, 213, 79, 0.12);
+      border: 1px solid var(--border-color); border-radius: 20px;
+      font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 2.9rem; line-height: 1.24; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.08rem; color: var(--text-muted); margin-bottom: 32px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 28px; border-radius: 14px; font-weight: 700; font-size: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep)); color: #14120c;
+      box-shadow: 0 8px 24px rgba(255, 213, 79, 0.28);
+      transition: transform 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 24px; border-radius: 14px; font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--border-color); color: var(--text-main); background: rgba(255,255,255,0.03);
+    }
+    .hero-visual {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .hero-visual img { width: 100%; border-radius: 16px; display: block; object-fit: cover; }
+    section { padding: 84px 0; }
+    .section-title { text-align: center; margin-bottom: 52px; }
+    .section-title h2 { font-size: 2.1rem; font-weight: 800; margin-bottom: 12px; }
+    .section-title p { color: var(--text-muted); font-size: 1.02rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 18px; padding: 28px; transition: all 0.25s;
+    }
+    .card:hover { background: var(--bg-card-hover); transform: translateY(-4px); }
+    .card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px 24px; }
+    .faq-item h4 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
+    .faq-item p { color: var(--text-muted); font-size: 0.95rem; }
+    .cta-box {
+      background: linear-gradient(135deg, #1b2035, #121626);
+      border: 1px solid var(--border-color); border-radius: 24px;
+      padding: 56px 32px; text-align: center;
+    }
+    .cta-box h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; }
+    .cta-box p { color: var(--text-muted); margin-bottom: 28px; }
+    footer {
+      border-top: 1px solid var(--border-color); padding: 48px 0;
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--primary); }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .nav-links a:not(.btn-download-sm) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <img src="./assets/icon.png" alt="베토멍 엘리냥 아이콘">
+        <span>베토멍 엘리냥</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">주요 기능</a>
+        <a href="#modes">연습 모드</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a class="btn-download-sm" href="https://play.google.com/store/apps/details?id=com.milemilesmile.myapplication" target="_blank" rel="noopener">Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">🎹 61/88건반 · MIDI · 마이크 인식</div>
+        <h1>악보 읽기가 즐거워지는<br><span>베토멍 엘리냥</span></h1>
+        <p>귀여운 강아지·고양이 마스코트와 함께 단계별 초견 연습부터 Synthesia 스타일 떨어지는 노트 뷰, 실시간 녹음·재생, 클래식 명곡 BGM까지 한 번에 경험하세요.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.milemilesmile.myapplication" target="_blank" rel="noopener">Google Play에서 다운로드</a>
+          <a class="btn-secondary" href="#features">기능 살펴보기</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="./assets/hero.png" alt="베토멍 엘리냥 앱 화면">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>피아노 입문부터 초견 완성까지</h2>
+        <p>매일 조금씩 즐겁게 실력을 키울 수 있도록 설계했습니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎼</div>
+          <h3>단계별 초견 커리큘럼</h3>
+          <p>높은음자리표·낮은음자리표, 왕초보부터 고급까지 수백 개 챕터로 자연스럽게 악보를 읽습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎹</div>
+          <h3>USB·BT MIDI &amp; 마이크 인식</h3>
+          <p>실제 디지털 피아노(Running Status, 서스테인 페달, Velocity 지원)와 어쿠스틱 피아노 마이크 인식을 모두 지원합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⬇️</div>
+          <h3>Synthesia 떨어지는 노트 뷰</h3>
+          <p>악보 보기와 떨어지는 노트 뷰를 버튼 하나로 즉시 전환하고 4박 카운트인과 PERFECT/GOOD/MISS 판정으로 리듬감을 익힙니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎙️</div>
+          <h3>자유모드 &amp; 전체 건반 연주</h3>
+          <p>상단 악보 없이 화면 전체 건반으로 자유롭게 연주하고, 실시간 타이밍 녹음·재생 및 악보 저장이 가능합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎵</div>
+          <h3>클래식 명곡 BGM &amp; 해설</h3>
+          <p>베토벤·쇼팽·바흐·리스트 등 클래식 명곡 플레이리스트와 곡 배경 이야기를 감상하며 연습할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <h3>21개 언어 &amp; 다국어 계이름</h3>
+          <p>도레미/CDEFG/독일식(H) 표기까지 언어 설정에 맞춰 자동으로 전환됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="container">
+      <div class="section-title">
+        <h2>나에게 맞는 모드로 연습하세요</h2>
+        <p>화면에 보이는 검정·흰 건반 모두 선명한 터치 눌림 효과를 제공합니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>레슨 / 연습 모드</h3>
+          <p>맞는 음을 누를 때까지 기다려주며 콤보 배지와 마스코트 가이드로 초보자도 부담 없이 시작합니다.</p>
+        </div>
+        <div class="card">
+          <h3>연주 (PERFORMANCE) 모드</h3>
+          <p>4박 카운트인과 드리프트 없는 메트로놈에 맞춰 실시간 타이밍 판정(PERFECT/GOOD/MISS)에 도전합니다.</p>
+        </div>
+        <div class="card">
+          <h3>화성학 코드 트레이닝</h3>
+          <p>메이저·마이너·세븐스 등 핵심 코드를 게임처럼 반복해 귀와 손으로 빠르게 익힙니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>실제 피아노나 MIDI 건반이 없어도 쓸 수 있나요?</h4>
+          <p>네, 앱 내 61/88건반 화면 터치만으로도 모든 레슨과 자유모드 연주·녹음을 바로 이용할 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h4>태블릿이나 가로 화면에서도 잘 보이나요?</h4>
+          <p>가로 화면에 최적화되어 있으며 태블릿 모드와 악보 확대/축소를 지원합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-box">
+        <h2>오늘 첫 곡을 직접 연주해 보세요</h2>
+        <p>지금 Google Play에서 베토멍 엘리냥 (For Poor Elise)을 만나보세요.</p>
+        <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.milemilesmile.myapplication" target="_blank" rel="noopener">Google Play 바로가기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text-main);">지티이엔지 (G.T.eng) · 베토멍 엘리냥</strong><br>
+        문의 이메일: <a href="mailto:axlose2024@gmail.com">axlose2024@gmail.com</a> · 고객지원: 010-6492-7792<br>
+        <span>© 2026 G.T.eng. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://milemilesmile.blogspot.com/2026/02/for-poor-elise.html" target="_blank" rel="noopener">개인정보처리방침</a>
+        <a href="https://play.google.com/store/apps/details?id=com.milemilesmile.myapplication" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
